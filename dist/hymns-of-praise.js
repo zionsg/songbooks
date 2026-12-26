@@ -740,6 +740,84 @@
         "Same lyrics: RHC002 (1 stanza less & 1 stanza diff)"
       ]
     },
+    "2": {
+      "title": {
+        "en": "To God Be the Glory",
+        "cn": "荣耀归於真神"
+      },
+      "music": {
+        "composers": [
+          "William H. Doane"
+        ],
+        "tune": "",
+        "keySignature": [
+          "Ab"
+        ],
+        "timeSignature": [
+          "3/4"
+        ]
+      },
+      "lyrics": {
+        "authors": [
+          "Fanny J. Crosby"
+        ],
+        "en": {
+          "1": [
+            "To God be the glory - great things He hath done!",
+            "So loved He the world that He gave us His Son,",
+            "Who yielded His life an atonement for sin",
+            "And opened the Life-gate that all may go in."
+          ],
+          "2": [
+            "O perfect redemption, the purchase of blood!",
+            "To ev'ry believer the promise of God;",
+            "The vilest offender who truly believes,",
+            "That moment from Jesus a pardon receives."
+          ],
+          "3": [
+            "Great things He hath taught us, great things He has done,",
+            "And great our rejoicing thru Jesus the Son;",
+            "But purer and higher and greater will be",
+            "Our wonder, our transport, when Jesus we see."
+          ],
+          "chorus": [
+            "Praise the Lord, Praise the Lord, Let the earth hear His voice!",
+            "Praise the Lord, Praise the Lord, Let the people rejoice!",
+            "O come to the Father, through Jesus the Son,",
+            "And give Him the glory - great things He has done."
+          ]
+        },
+        "cn": {
+          "1": [
+            "荣耀归於真神，祂成就大事，",
+            "为爱世人甚至赐下独生子，",
+            "献上祂生命为人赎罪受害，",
+            "永生门巳大开，人人可进来。"
+          ],
+          "2": [
+            "赎罪完全救恩，主宝血大功，",
+            "凡信者得永生，神应许世人：",
+            "只要我众罪人真心接纳主，",
+            "一经信靠耶稣，必蒙祂赦免。"
+          ],
+          "3": [
+            "荣耀归於真神，祂成就大事，",
+            "藉圣子耶稣我们得大欢喜：",
+            "至圣至尊荣我主耶稣基督，",
+            "将来得见主面何等大恩宠。"
+          ],
+          "chorus": [
+            "赞美主，赞美主，全地听主声音！",
+            "赞美主，赞美主，万民快乐高兴！",
+            "请来，藉主耶稣进入父家中，",
+            "荣耀归主，祂巳成就大事工。"
+          ]
+        }
+      },
+      "notes": [
+        "Same song: RHC093, TSMS021"
+      ]
+    },
     "3": {
       "title": {
         "en": "O God, Our Help in Ages Past",
@@ -5777,6 +5855,96 @@
         "Same song: TSMS320, EHS041 (chorus only), RHC323 (1 stanza more)"
       ]
     },
+    "341": {
+      "title": {
+        "en": "Wonderful, Wonderful Jesus!",
+        "cn": "奇妙，奇妙的耶稣"
+      },
+      "music": {
+        "composers": [
+          "Ernest O. Sellers"
+        ],
+        "tune": "",
+        "keySignature": [
+          "Ab"
+        ],
+        "timeSignature": [
+          "6/8"
+        ]
+      },
+      "lyrics": {
+        "authors": [
+          "Anna B. Russell"
+        ],
+        "en": {
+          "1": [
+            "There is never a day so dreary,",
+            "There is never a night so long,",
+            "But the soul that is trusting in Jesus",
+            "Will somewhere find a song."
+          ],
+          "2": [
+            "There is never a cross so heavy,",
+            "There is never a weight of woe,",
+            "But that Jesus will help to carry",
+            "Because He loveth so."
+          ],
+          "3": [
+            "There is never a care or burden,",
+            "There is never a grief or loss,",
+            "But that Jesus in love will lighten",
+            "When carried to the cross."
+          ],
+          "4": [
+            "There is never a guilty sinner,",
+            "There is never a wand'ring one,",
+            "But that God can in mercy pardon",
+            "Thru Jesus Christ, His Son."
+          ],
+          "chorus": [
+            "Wonderful, wonderful Jesus!",
+            "In the heart He implanteth a song;",
+            "A song of deliv'rance, of courage, of strength -",
+            "In the heart He implanteth a song."
+          ]
+        },
+        "cn": {
+          "1": [
+            "总没有那一日太忧伤，",
+            "总没有那一夜太长，",
+            "凡愿意全心倚靠耶稣，",
+            "必要欢乐歌唱。"
+          ],
+          "2": [
+            "总没有那十架太沉重，",
+            "总没有那灾害太凶，",
+            "主耶稣要助我来担当，",
+            "因祂慈爱无穷。"
+          ],
+          "3": [
+            "总没有难题太过严重，",
+            "总没悲伤太过沉重，",
+            "主耶稣的爱能够减轻，",
+            "祇要到十架前。"
+          ],
+          "4": [
+            "总没有罪过太重无望，",
+            "总没有失丧者无助，",
+            "天父愿赦免收留罪人，",
+            "祇要来信耶稣。"
+          ],
+          "chorus": [
+            "奇妙的奇妙的耶稣，",
+            "祂使我心里快乐歌唱；",
+            "歌唱主大权能，歌唱主释放；",
+            "祂使我心里快乐歌唱。"
+          ]
+        }
+      },
+      "notes": [
+        "Same song: RHC094"
+      ]
+    },
     "364": {
       "title": {
         "en": "Praise Him! Praise Him!",
@@ -6037,6 +6205,108 @@
       },
       "notes": [
         "Same song: RHC091, TSMS371"
+      ]
+    },
+    "378": {
+      "title": {
+        "en": "My Savior's Love",
+        "cn": "我希奇耶稣的恩爱"
+      },
+      "music": {
+        "composers": [
+          "Charles H. Gabriel"
+        ],
+        "tune": "",
+        "keySignature": [
+          "Ab"
+        ],
+        "timeSignature": [
+          "4/4"
+        ]
+      },
+      "lyrics": {
+        "authors": [
+          "Charles H. Gabriel"
+        ],
+        "en": {
+          "1": [
+            "I stand amazed in the presence",
+            "Of Jesus the Nazarene,",
+            "And wonder how He could love me,",
+            "A sinner condemned, unclean."
+          ],
+          "2": [
+            "For me it was in the garden",
+            "He prayed, \"Not My will, but Thine;\"",
+            "He had no tears for His own griefs",
+            "But sweat drops of blood for mine."
+          ],
+          "3": [
+            "In pity angels beheld Him,",
+            "And came from the world of light",
+            "To comfort Him in the sorrows",
+            "He bore for my soul that night."
+          ],
+          "4": [
+            "He took my sins and my sorrows,",
+            "He made them His very own;",
+            "He bore the burden to Calv'ry,",
+            "And suffered and died alone."
+          ],
+          "5": [
+            "When with the ransomed in glory",
+            "His face I at last shall see,",
+            "'Twill be my joy through the ages",
+            "To sing of His love for me."
+          ],
+          "chorus": [
+            "How marvelous! how wonderful!",
+            "And my song shall ever be:",
+            "How marvelous! how wonderful!",
+            "Is my Savior's love for me!"
+          ]
+        },
+        "cn": {
+          "1": [
+            "我希奇耶稣的恩爱，",
+            "竟这么广大普遍；",
+            "像我这个罪恶奴仆，",
+            "也会蒙祂所爱怜。"
+          ],
+          "2": [
+            "跪在客西马尼园内，",
+            "祈祷愿父意成全；",
+            "祂流泪不是为自己，",
+            "乃为我流出血点。"
+          ],
+          "3": [
+            "天使以怜悯观看祂，",
+            "并从光明世界降",
+            "来安慰祂受的愁苦",
+            "祂当晚为我灵受。"
+          ],
+          "4": [
+            "我当受的一切审判，",
+            "祂亲身替我担当；",
+            "在各各他十字架上，",
+            "孤单一人将命捨。"
+          ],
+          "5": [
+            "我主耶稣奇妙恩爱，",
+            "何以如此对待我；",
+            "在那荣耀光明天国，",
+            "还要称谢主爱我。"
+          ],
+          "chorus": [
+            "真是奇妙，实在奇妙，",
+            "我要歌唱，要舞蹈；",
+            "真是奇妙，实在奇妙，",
+            "我也蒙祂所选召。"
+          ]
+        }
+      },
+      "notes": [
+        "Same song: RHC095 (1 stanza more), TSMS037 (1 stanza more)"
       ]
     },
     "384": {
