@@ -25,7 +25,8 @@
        *   c: Switch to Chinese
        *   e: Switch to English
        *
-       * @link Reveal.js files copied from https://github.com/hakimel/reveal.js/tree/master/dist
+       * @link Reveal.js files copied from https://github.com/hakimel/reveal.js
+       *     with compatibility up to version 5.2.1.
        * @see https://github.com/zionsg/songbooks/blob/master/html/js/utils.js::loadSongBook()
        *     for query params that can be passed to this webpage.
        * @link https://github.com/zionsg/songbooks/blob/master/html/song.slides.html
@@ -38,13 +39,17 @@
     <link rel="stylesheet" href="reveal/reveal.css">
     <link rel="stylesheet" href="css/stylesheet.css">
     <style>
+      :root {
+        --songbooks-font-size: 48px; /* 48px is a comfortable size when viewed from projector 10 metres away */
+      }
+
       .reveal .slide-background {
         background: lightyellow;
       }
 
       .reveal section {
         font-family: Helvetica, Arial, SimHei, "黑体", sans-serif;
-        font-size: 48px; /* 48px is a comfortable size when viewed from projector 10 metres away */
+        font-size: var(--songbooks-font-size);
         font-weight: bold; /* bold text is easier to read when viewed from a far distance */
       }
 
@@ -83,21 +88,17 @@
     <script src="js/utils.js"></script>
     <script>
         (function () {
-            /**
-             * Parsed songbook info
-             *
-             * @private
-             * @type {object}
-             */
+            /** @type {object} Parsed songbook info. */
             let data = null;
 
-            /**
-             * Slides container
-             *
-             * @private
-             * @type {HTMLElement}
-             */
+            /** @type {HTMLElement} Slides container. */
             let slidesContainer = document.getElementById('slides-container');
+
+            /** @type {string} Name of CSS variable for font size. */
+            let fontSizeProperty = '--songbooks-font-size';
+
+            /** @type {string} Initial font size. */
+            let initialFontSize = window.getComputedStyle(document.documentElement).getPropertyValue(fontSizeProperty);
 
             /**
              * Create slide
@@ -227,18 +228,45 @@
                         shortcuts.classList.add('shortcuts');
                         shortcuts.classList.add('d-none'); // hide by default
 
-                        let links = []; // no link to blank slide as simulating keydown event for "b" doesn't work
+                        // No link to blank slide as simulating keydown event for "b" doesn't work
+                        let shortcutsHtml = '';
+                        let links = [
+                            '<a href="#" class="js-adjust-font-size" data-delta="1">&#x1F5DA;</a>', // 🗚
+                            '<a href="#" class="js-adjust-font-size" data-delta="-1">&#x1F5DB;</a>', // 🗛
+                            '<a href="#" class="js-adjust-font-size" data-delta="0">A</a>',
+                        ];
+                        shortcutsHtml += links.join('&nbsp; | &nbsp;');
+
+                        links = [];
                         langKeys.forEach((lang) => {
                             links.push(
                                 `<a href="#" data-key="${lang.substring(0, 1)}">` + lang.toUpperCase() + '</a>'
                             );
                         });
+                        shortcutsHtml += '&nbsp;&nbsp;&#x2022;&nbsp;&nbsp;' + links.join('&nbsp; | &nbsp;'); // •
 
-                        shortcuts.innerHTML = links.join('&nbsp; | &nbsp;');
+                        shortcuts.innerHTML = shortcutsHtml;
                         document.body.append(shortcuts);
 
                         // Add click listeners after links are added to DOM
                         let shortcutsContainer = document.querySelector('.shortcuts');
+                        shortcutsContainer.querySelectorAll('a.js-adjust-font-size').forEach((link) => {
+                            link.addEventListener('click', (event) => {
+                                event.preventDefault();
+
+                                // The solution from
+                                // https://github.com/hakimel/reveal.js/discussions/3431#discussioncomment-6670576
+                                // does not work as we are not using themes
+                                let delta = parseInt(link.getAttribute('data-delta')) || 0;
+                                let currFontSize = window.getComputedStyle(document.documentElement)
+                                    .getPropertyValue(fontSizeProperty);
+                                let newFontSize = (0 === delta)
+                                    ? initialFontSize
+                                    : (parseInt(currFontSize) + delta) + 'px';
+
+                                document.documentElement.style.setProperty(fontSizeProperty, newFontSize);
+                            });
+                        });
                         shortcutsContainer.querySelectorAll('a[data-key]').forEach((link) => {
                             link.addEventListener('click', (event) => {
                                 event.preventDefault();
