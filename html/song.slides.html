@@ -230,9 +230,10 @@
 
                         // No link to blank slide as simulating keydown event for "b" doesn't work
                         let shortcutsHtml = '';
-                        let links = [ // cannot use 🗚 & 🗛 as iOS Safari renders them as blank boxes
-                            '<a href="#" class="js-adjust-font-size" data-delta="1">A<sup>^</sup></a>',
-                            '<a href="#" class="js-adjust-font-size" data-delta="-1">A<sub>v</sub></a>',
+                        let links = [ 
+                            // Cannot use &#x1F5DA; & &#x1F5DB; as iOS Safari renders them as blank boxes
+                            '<a href="#" class="js-adjust-font-size" data-delta="1"><sub>A</sub>A</a>',
+                            '<a href="#" class="js-adjust-font-size" data-delta="-1">A<sub>A</sub></a>',
                             '<a href="#" class="js-adjust-font-size" data-delta="0">A</a>',
                         ];
                         shortcutsHtml += links.join('&nbsp; | &nbsp;');
