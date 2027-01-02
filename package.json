@@ -7,7 +7,7 @@
     "url": "git@github.com:zionsg/songbooks.git"
   },
   "scripts": {
-    "lint": "eslint '**/*.js' --ignore-pattern 'dist/' --ignore-pattern 'docs/' --ignore-pattern 'node_modules/' --ignore-pattern 'tmp/' --ignore-pattern 'vendor/' --ignore-pattern '*.min.js' --ignore-pattern 'reveal.js'"
+    "lint": "eslint '**/*.js' --ignore-pattern 'dist/' --ignore-pattern 'docs/' --ignore-pattern 'node_modules/' --ignore-pattern 'tmp/' --ignore-pattern 'vendor/' --ignore-pattern '*.min.js' --ignore-pattern 'reveal.js' --ignore-pattern 'webaudio-tinysynth.js'"
   },
   "dependencies": {
     "eslint": "^8.44.0"
@@ -22,6 +22,7 @@
       "Atomics": "readonly",
       "Buffer": "readonly",
       "SharedArrayBuffer": "readonly",
+      "WebAudioTinySynth": false,
       "__dirname": true,
       "__filename": true,
       "afterAll": false,

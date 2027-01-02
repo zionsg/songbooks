@@ -1,12 +1,15 @@
 /**
  * Common JavaScript file for all hymnals
  *
+ * Main purpose of this file is to add links to the MIDI files and play them.
+ *
  * @link Used with https://github.com/zionsg/songbooks/blob/master/html/songbook.webpage.html which loads js/utils.js
+ * @link https://github.com/g200kg/webaudio-tinysynth is used as it can be self-hosted without need of PCM samples
  */
 
 (function () {
-    /** @type {string} */
-    let isMessageShown = false;
+    /** @type {WebAudioTinySynth} */
+    let synth = null;
 
     /** @type {string[]} List of songs in Hymns of Praise with MIDI files. */
     let hpMidi = [
@@ -54,14 +57,13 @@
 
     // Initialization
     (function init() {
-        // Load MIDIjs - cannot host/load script locally cos it will call other scripts from MIDIjs.net
-        let MIDIjs = null;
-        utils.loadScript('https://www.midijs.net/lib/midi.js');
-
         let songbook = document.querySelector('h1[data-songbook]').getAttribute('data-songbook');
         let songRows = document.querySelectorAll('tr[data-song]');
         let midiFolder = '../assets/' + songbook.toLowerCase() + '/music/';
         let midiExtension = '.mid';
+
+        // Load library here instead of in songbook.webpage.html which may not use hymns.js
+        utils.loadScript('../assets/webaudio-tinysynth/webaudio-tinysynth.js');
 
         for (let i = 0; i < songRows.length; i++) {
             let songRow = songRows[i];
@@ -90,27 +92,28 @@
         }
 
         document.querySelectorAll('a.js-midi').forEach((link) => {
-            link.addEventListener('click', (event) => {
+            link.addEventListener('click', async (event) => {
                 event.preventDefault();
 
                 let action = link.getAttribute('data-action');
                 let file = link.getAttribute('data-file');
 
-                if ('stop' === action) {
-                    window.MIDIjs.stop();
-                } else if ('play' === action) {
-                    if (!isMessageShown) {
-                        isMessageShown = true;
-                        alert(
-                            'Playing of MIDI files only works when webpage is hosted on a server '
-                            + 'with Internet connection. Please be patient as there may be an '
-                            + 'initial delay of about 10 secs when a MIDI file is played, due to '
-                            + 'loading of MIDI instruments. This message will not be shown again '
-                            + 'for this session.'
-                        );
-                    }
+                // This creates AudioContext which requires a user gesture to start, hence instantiate on click
+                if (null === synth) {
+                    synth = new WebAudioTinySynth({ voices:64 });
+                    await synth.ready();
+                }
 
-                    window.MIDIjs.play(file);
+                synth.loadMIDIUrl('test.mid');
+                await synth.ready();
+
+                if ('stop' === action) {
+                    synth.stopMIDI();
+                } else if ('play' === action) {
+                    synth.loadMIDIUrl(file);
+                    await synth.ready();
+
+                    synth.playMIDI();
                 }
             });
         });
