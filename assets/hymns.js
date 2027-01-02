@@ -104,9 +104,6 @@
                     await synth.ready();
                 }
 
-                synth.loadMIDIUrl('test.mid');
-                await synth.ready();
-
                 if ('stop' === action) {
                     synth.stopMIDI();
                 } else if ('play' === action) {
